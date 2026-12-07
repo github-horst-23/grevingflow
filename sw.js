@@ -1,5 +1,5 @@
-const VERSION='grevingflow-v4';
-const ASSETS=['./','./index.html','./style.css?v=4','./app.js?v=4','./flow.js','./config.js','./supabase.js','./icon.svg','./icon.svg?v=4','./icon-180.png?v=4','./icon-192.png?v=4','./icon-512.png?v=4','./manifest.webmanifest'];
+const VERSION='grevingflow-v5';
+const ASSETS=['./','./index.html','./style.css?v=5','./app.js?v=5','./flow.js','./config.js','./supabase.js','./icon.svg','./icon.svg?v=5','./icon-180.png?v=5','./icon-192.png?v=5','./icon-512.png?v=5','./manifest.webmanifest'];
 const allowed=new Set(ASSETS.map(p=>new URL(p,self.registration.scope).href));
 self.addEventListener('install',event=>event.waitUntil(caches.open(VERSION).then(cache=>cache.addAll(ASSETS))));
 self.addEventListener('message',event=>{if(event.data?.type==='ACTIVATE')self.skipWaiting()});
