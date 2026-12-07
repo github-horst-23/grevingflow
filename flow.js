@@ -17,9 +17,3 @@ export function forecast(entries,asOf=today()){
 export function visibleEntries(entries,p){
  return entries.filter(e=>(p.periods&&(e.bleeding!=='none'||e.period_start))||(p.wellbeing&&(e.pain>0||e.mood||e.energy||e.symptoms?.length))||(p.notes&&e.note)).map(e=>({day:e.day,bleeding:p.periods?e.bleeding:null,period_start:p.periods?e.period_start:null,pain:p.wellbeing?e.pain:null,mood:p.wellbeing?e.mood:null,energy:p.wellbeing?e.energy:null,symptoms:p.wellbeing?e.symptoms:null,note:p.notes?e.note:null}));
 }
-export function demoData(){
- const t=today(),entries=[];
- for(const ago of [85,57,28])for(let n=0;n<4;n++)entries.push({...emptyEntry(addDays(t,-ago+n)),bleeding:n<2?'medium':'light',period_start:n===0,pain:n===0?3:1,mood:'okay',energy:'medium',symptoms:n===0?['cramps']:[],note:n===0?'Heute hilft mir eine ruhige Pause.':'',revision:1});
- entries.sort((a,b)=>b.day.localeCompare(a.day));
- return {profile:{id:'demo-daughter',name:'Tochter',role:'daughter',label:'Tochter'},parents:[{id:'demo-mama',name:'Mama',label:'Mama'},{id:'demo-papa',name:'Papa',label:'Papa'}],entries,shares:[],shared:[]};
-}
