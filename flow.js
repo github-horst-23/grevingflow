@@ -17,3 +17,7 @@ export function forecast(entries,asOf=today()){
 export function visibleEntries(entries,p){
  return entries.filter(e=>(p.periods&&(e.bleeding!=='none'||e.period_start))||(p.wellbeing&&(e.pain>0||e.mood||e.energy||e.symptoms?.length))||(p.notes&&e.note)).map(e=>({day:e.day,bleeding:p.periods?e.bleeding:null,period_start:p.periods?e.period_start:null,pain:p.wellbeing?e.pain:null,mood:p.wellbeing?e.mood:null,energy:p.wellbeing?e.energy:null,symptoms:p.wellbeing?e.symptoms:null,note:p.notes?e.note:null}));
 }
+
+export function latestSharedEntries(people,limit=5){
+ return people.flatMap(person=>person.entries.filter(entry=>entry.updated_at&&Number.isFinite(Date.parse(entry.updated_at))).map(entry=>({person,entry}))).sort((a,b)=>Date.parse(b.entry.updated_at)-Date.parse(a.entry.updated_at)||b.entry.day.localeCompare(a.entry.day)).slice(0,limit);
+}
